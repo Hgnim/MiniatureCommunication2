@@ -177,4 +177,21 @@ namespace MiniatureCommunication2.Database {
 		public required long? LastMessageId { get; set; }
 		public required string? Group_Title { get; set; }
 	}
+
+	/// <summary>
+	/// 会话消息DTO
+	/// <br/>
+	/// 一般用于传递给ConversationRole的Member的信息
+	/// </summary>
+	public class ConversationMessageDTO_CrMember {
+		public long Id { get; set; }
+		/// <summary>
+		/// 发送者用户名
+		/// </summary>
+		public required string SenderName { get; set; }
+		public ConversationMessageType Type { get; set; } = ConversationMessageType.Text;
+		public required string Content { get; set; }
+		public DateTimeOffset SentAt { get; set; } = DateTime.UtcNow;
+		public long? ReplyToMsgId { get; set; }
+	}
 }

@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MiniatureCommunication2.Database;
+using MiniatureCommunication2.Models.Talk;
+using Serilog;
 
 namespace MiniatureCommunication2.Controllers {
 	[Authorize(Roles = "Owner,User")]
@@ -51,6 +53,46 @@ namespace MiniatureCommunication2.Controllers {
 				return Json(ccm);
 			}
 			else return Unauthorized();
+		}
+
+		[HttpPost]
+		public async Task<IActionResult> GetMessageHistory([FromBody] GetMessageHistoryDTO gmh) {
+			List<ConversationMessageDTO_CrMember> cmcm = [];
+			{
+				var messages = await _db.ConversationMessage
+					.Where(p => p.ConversationId == gmh.Cid && (gmh.LMId==null || p.Id <= gmh.LMId))
+					.OrderByDescending(k => k.Id)//按id值从大到小排序
+					.Take(10)//取前10条记录
+					.ToListAsync();
+				foreach (var m in messages) {
+					cmcm.Add(new ConversationMessageDTO_CrMember {
+						Id = m.Id,
+						SenderName = (await _userManager.FindByIdAsync(m.SenderId))?.UserName!,
+						Content = m.Content,
+						SentAt = m.SentAt,
+						Type = m.Type,
+						ReplyToMsgId = m.ReplyToMsgId,
+					});
+				}
+			}
+
+			return Json(cmcm);
+		}
+
+		[HttpPost]
+		public async Task<IActionResult> SendMessage(string content,long cid) {
+			//批注，目前content写入数据库时没有做任何处理，后续需要增加“SQL注入攻击”防护
+			var user = await _userManager.GetUserAsync(User);
+			if (user != null) {
+				_db.ConversationMessage.Add(new ConversationMessage{
+					Content = content,
+					ConversationId = cid,
+					SenderId=user.Id,
+				});
+				await _db.SaveChangesAsync();
+				return Ok();
+			}
+			return BadRequest();
 		}
 	}
 }
