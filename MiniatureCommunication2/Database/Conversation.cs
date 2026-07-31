@@ -57,7 +57,7 @@ namespace MiniatureCommunication2.Database {
 		/// <summary>
 		/// 最后一条消息的id
 		/// </summary>
-		public long? LastMessageId { get; set; }
+		//public long? LastMessageId { get; set; }
 		/// <summary>
 		/// 创建会话时间，可能冗余
 		/// </summary>
@@ -115,7 +115,7 @@ namespace MiniatureCommunication2.Database {
 		/// <summary>
 		/// 最后阅读的消息id
 		/// </summary>
-		public long? LastReadMessageId { get; set; }
+		//public long? LastReadMessageId { get; set; }
 	}
 	/// <summary>
 	/// 会话消息实体类
@@ -174,7 +174,7 @@ namespace MiniatureCommunication2.Database {
 	public class ConversationDTO_CrMember {
 		public required long Id { get; set; }
 		public required ConversationType Type { get; set; }
-		public required long? LastMessageId { get; set; }
+		//public required long? LastMessageId { get; set; }
 		public required string? Group_Title { get; set; }
 	}
 

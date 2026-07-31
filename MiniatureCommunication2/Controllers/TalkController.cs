@@ -46,7 +46,7 @@ namespace MiniatureCommunication2.Controllers {
 							Id = c.Id,
 							Type = c.Type,
 							Group_Title = c.Group_Title,
-							LastMessageId = c.LastMessageId,
+							//LastMessageId = c.LastMessageId,
 						});
 				}
 
@@ -60,7 +60,7 @@ namespace MiniatureCommunication2.Controllers {
 			List<ConversationMessageDTO_CrMember> cmcm = [];
 			{
 				var messages = await _db.ConversationMessage
-					.Where(p => p.ConversationId == gmh.Cid && (gmh.LMId==null || p.Id <= gmh.LMId))
+					.Where(p => p.ConversationId == gmh.Cid && (gmh.LMId==null || p.Id <= gmh.LMId))//如果gmh.LMId值为null，则从最后新一条消息开始获取
 					.OrderByDescending(k => k.Id)//按id值从大到小排序
 					.Take(10)//取前10条记录
 					.ToListAsync();

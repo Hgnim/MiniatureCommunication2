@@ -45,6 +45,7 @@ function messagePanel_getHistory(cid: BigInt, lmid: BigInt | null) {
         }),
         success: function (res: ConversationMessageDTO_CrMember[]) {
             const mp = document.getElementById('messagePanel');
+            mp.replaceChildren();
             res.forEach(cm => {
                 const elem = document.createElement('span');
                 elem.textContent = `[${cm.senderName}] ${cm.content}`;
