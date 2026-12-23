@@ -6,6 +6,8 @@ namespace MiniatureCommunication2.Controllers {
 
 		}
 
-		public IActionResult Index() => View();
+		[HttpGet("")]
+		[HttpGet("Index")]
+		public IActionResult HomeIndex() => View();
 	}
 }
